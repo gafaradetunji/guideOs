@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, Search, Bell, Plus, HelpCircle, Settings2, ChevronRight, Activity, ShieldCheck, Command, Menu, X } from 'lucide-react';
+import { ChevronDown, Search, Bell, Plus, HelpCircle, Settings2, ChevronRight, Activity, ShieldCheck, Command, Menu, X, ExternalLink } from 'lucide-react';
 import { navSections, routeCount } from '../../config/nav';
 import { Avatar } from '../ui';
 import { useAuth } from '@/auth/AuthContext';
@@ -115,6 +115,22 @@ export function Sidebar({ path, onNavigate, collapsed, onToggleCollapse, mobileO
             </div>
           </div>
         ))}
+        <div className="px-2 mb-2">
+          <a
+            href="https://guideos.help.3guideai.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title={collapsed ? 'Help Center' : undefined}
+            className={[
+              'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[13px] transition-colors group text-slate-300 hover:bg-white/[0.04] hover:text-white',
+              collapsed ? 'lg:justify-center' : '',
+            ].join(' ')}
+          >
+            <span className="text-slate-500 group-hover:text-slate-200"><HelpCircle className="h-4 w-4" /></span>
+            <span className={['truncate text-left flex-1', collapsed ? 'lg:hidden' : ''].join(' ')}>Help Center</span>
+            <ExternalLink className={['h-3.5 w-3.5 text-slate-500', collapsed ? 'lg:hidden' : ''].join(' ')} />
+          </a>
+        </div>
       </nav>
 
       <div className="border-t border-white/10 p-2">
